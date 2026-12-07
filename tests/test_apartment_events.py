@@ -6,7 +6,7 @@ from src.models import ApartmentEvent, Parameters
 
 def test_load_apartment_events():
     manager = Manager(Parameters())
-    assert manager.apartment_events == []  # konstruktor nie ładuje zdarzeń
+    assert manager.apartment_events == []
 
     manager.load_additional_data()
 
@@ -20,16 +20,13 @@ def test_apartment_events_report():
     manager = Manager(Parameters())
     manager.load_additional_data()
 
-    # domyślnie tylko nierozwiązane - w danych wszystkie są nierozwiązane
     report = manager.generate_apartment_events_report('apart-polanka')
     assert len(report) == 3
 
-    # jedno zdarzenie oznaczamy jako rozwiązane
     manager.apartment_events[0].solved = True
     report = manager.generate_apartment_events_report('apart-polanka')
     assert len(report) == 2
 
-    # only_unsolved=False zwraca wszystkie
     report = manager.generate_apartment_events_report('apart-polanka', only_unsolved=False)
     assert len(report) == 3
 

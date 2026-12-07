@@ -1,8 +1,7 @@
 from datetime import datetime
 
 from src.models import Apartment, Bill, Parameters, Tenant, ApartmentEvent, TenantBlacklistEntry, TenantSettlement, Transfer, ApartmentSettlement
-from typing import List, Tuple
-
+from typing import List
 class Manager:
     def __init__(self, parameters: Parameters):
         self.parameters = parameters 
@@ -111,7 +110,7 @@ class Manager:
     def check_deposits(self) -> float:
         total_deposits = 0.0
         total_due = 0.0
-        for tenant_key, tenant in self.tenants.items():
+        for tenant in self.tenants.values():
             total_deposits += sum([transfer.amount_pln for transfer in self.transfers if self.tenants[transfer.tenant].name == tenant.name and transfer.type == 'deposit'])
             total_due += tenant.deposit_pln
         
